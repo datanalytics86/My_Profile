@@ -669,8 +669,8 @@ ul {
 }
 
 .timeline-header {
-    position: sticky;
-    top: 120px;
+    position: relative;
+    top: 0;
 }
 
 .job-title {
