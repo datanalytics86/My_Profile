@@ -886,18 +886,6 @@ ul {
     border: 1px solid rgba(100, 116, 139, 0.2);
 }
 
-/* keep .skill-bar/.skill-progress rules for any legacy reference */
-.skill-bar {
-    display: none;
-}
-
-.skill-progress {
-    height: 100%;
-    background: var(--accent-copper);
-    width: 0;
-    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
 .soft-skills-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
