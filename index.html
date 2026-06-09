@@ -53,6 +53,13 @@
     <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css">
 
+    <!-- Fallback: reveal scroll-animated content if JavaScript is disabled -->
+    <noscript>
+        <style>
+            .fade-in, .stagger-item { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
+
     <!-- Structured Data -->
     <script type="application/ld+json">
     {

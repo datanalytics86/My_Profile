@@ -52,6 +52,12 @@ function initTitleRotation() {
 
     // Set initial title
     typingText.textContent = titles[0];
+
+    // Respect users who prefer reduced motion: keep the title static
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
     typingText.style.transition = 'opacity 0.4s ease';
 
     // Rotate every 4 seconds
