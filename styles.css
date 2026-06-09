@@ -1156,6 +1156,72 @@ ul {
     margin-left: auto;
 }
 
+/* ===== TESTIMONIALS SECTION ===== */
+.testimonios {
+    background: var(--bg-secondary);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.testimonial-card {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    padding: 2.5rem;
+    position: relative;
+    transition: box-shadow var(--transition);
+}
+
+.testimonial-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.testimonial-card::before {
+    content: '\201C';
+    position: absolute;
+    top: 1.25rem;
+    left: 2rem;
+    font-family: var(--font-serif);
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--border-dark);
+    pointer-events: none;
+}
+
+.testimonial-quote {
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-top: 2rem;
+    margin-bottom: 1.75rem;
+    font-style: italic;
+}
+
+.testimonial-author {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.testimonial-author strong {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.testimonial-author span {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
 /* ===== CONTACT SECTION ===== */
 .contacto {
     background: var(--bg-primary);
