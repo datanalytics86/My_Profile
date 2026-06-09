@@ -252,66 +252,101 @@ function initSmoothScroll() {
     });
 }
 
-// ===== CONTACT FORM HANDLING =====
-function handleContactForm(e) {
+// ===== CONTACT FORM HANDLING (Web3Forms) =====
+async function handleContactForm(e) {
     e.preventDefault();
 
+    const submitBtn = contactForm.querySelector('.btn-submit');
+    const feedbackEl = document.getElementById('form-feedback');
     const formData = new FormData(contactForm);
     const data = Object.fromEntries(formData);
 
-    // Basic email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(data.email)) {
-        const errorText = currentLang === 'es' ? 'Por favor ingresa un email valido.' : 'Please enter a valid email.';
-        showFormStatus(errorText, 'error');
+        showFormFeedback(
+            currentLang === 'es' ? 'Por favor ingresa un email valido.' : 'Please enter a valid email.',
+            'error'
+        );
         return;
     }
 
-    const submitBtn = contactForm.querySelector('.btn-submit');
-    const originalText = submitBtn.innerHTML;
-
-    const sendingText = currentLang === 'es' ? 'Enviando...' : 'Sending...';
-
-    submitBtn.innerHTML = sendingText;
+    const originalHTML = submitBtn.innerHTML;
+    submitBtn.innerHTML = currentLang === 'es' ? 'Enviando...' : 'Sending...';
     submitBtn.disabled = true;
 
-    // Build mailto link as fallback (since there's no backend)
-    const subject = encodeURIComponent(data.subject || 'Contacto desde portafolio');
-    const body = encodeURIComponent(
-        `Nombre: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
-    );
-    const mailtoUrl = `mailto:nandrade.socias@gmail.com?subject=${subject}&body=${body}`;
+    try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+                access_key: data.access_key,
+                name: data.name,
+                email: data.email,
+                subject: data.subject,
+                message: data.message,
+                botcheck: data.botcheck || ''
+            })
+        });
 
-    // Open mailto client
-    window.location.href = mailtoUrl;
+        const result = await response.json();
 
-    const sentText = currentLang === 'es'
-        ? 'Se abrio tu cliente de correo'
-        : 'Your email client was opened';
-
-    setTimeout(() => {
-        submitBtn.innerHTML = sentText;
-        submitBtn.style.background = '#10b981';
-        contactForm.reset();
-
-        setTimeout(() => {
-            submitBtn.innerHTML = originalText;
-            submitBtn.style.background = '';
-            submitBtn.disabled = false;
-        }, 4000);
-    }, 800);
+        if (result.success) {
+            showFormFeedback(
+                currentLang === 'es' ? 'Mensaje enviado correctamente. Te contactare pronto.' : 'Message sent successfully. I will get back to you soon.',
+                'success'
+            );
+            contactForm.reset();
+        } else {
+            throw new Error(result.message || 'submission_failed');
+        }
+    } catch {
+        // Fallback: open mailto client when network or API fails
+        const subject = encodeURIComponent(data.subject || 'Contacto desde portafolio');
+        const body = encodeURIComponent(`Nombre: ${data.name}\nEmail: ${data.email}\n\n${data.message}`);
+        window.location.href = `mailto:nandrade.socias@gmail.com?subject=${subject}&body=${body}`;
+        showFormFeedback(
+            currentLang === 'es' ? 'Se abrio tu cliente de correo como alternativa.' : 'Your email client was opened as a fallback.',
+            'info'
+        );
+    } finally {
+        submitBtn.innerHTML = originalHTML;
+        submitBtn.disabled = false;
+    }
 }
 
-function showFormStatus(message, type) {
-    let statusEl = contactForm.querySelector('.form-status');
-    if (!statusEl) {
-        statusEl = document.createElement('p');
-        statusEl.className = 'form-status';
-        contactForm.prepend(statusEl);
-    }
-    statusEl.textContent = message;
-    statusEl.className = `form-status form-status--${type}`;
-    setTimeout(() => statusEl.remove(), 5000);
+function showFormFeedback(message, type) {
+    const feedbackEl = document.getElementById('form-feedback');
+    if (!feedbackEl) return;
+    feedbackEl.textContent = message;
+    feedbackEl.className = `form-feedback form-feedback--${type}`;
+    setTimeout(() => { feedbackEl.textContent = ''; feedbackEl.className = ''; }, 6000);
+}
+
+// ===== FORM FIELD INLINE VALIDATION =====
+function initFormValidation() {
+    if (!contactForm) return;
+    const fields = contactForm.querySelectorAll('input[required], textarea[required]');
+    fields.forEach(field => {
+        field.addEventListener('blur', () => {
+            const errorEl = document.getElementById(`${field.id}-error`);
+            if (!errorEl) return;
+            if (!field.validity.valid) {
+                const label = field.previousElementSibling ? field.previousElementSibling.textContent : field.name;
+                const msg = currentLang === 'es'
+                    ? `${label} es requerido.`
+                    : `${label} is required.`;
+                errorEl.textContent = field.type === 'email'
+                    ? (currentLang === 'es' ? 'Ingresa un email valido.' : 'Enter a valid email.')
+                    : msg;
+            } else {
+                errorEl.textContent = '';
+            }
+        });
+        field.addEventListener('input', () => {
+            const errorEl = document.getElementById(`${field.id}-error`);
+            if (errorEl && field.validity.valid) errorEl.textContent = '';
+        });
+    });
 }
 
 // ===== INTERSECTION OBSERVER FOR SUBTLE FADE-IN =====
@@ -416,6 +451,7 @@ function init() {
 
     if (contactForm) {
         contactForm.addEventListener('submit', handleContactForm);
+        initFormValidation();
     }
 
     // Initial calls
