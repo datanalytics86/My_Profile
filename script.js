@@ -71,10 +71,12 @@ function toggleLanguage() {
         langFlag.textContent = '🇺🇸';
         langText.textContent = 'EN';
         titles = titlesEN;
+        langToggle.setAttribute('aria-checked', 'true');
     } else {
         langFlag.textContent = '🇪🇸';
         langText.textContent = 'ES';
         titles = titlesES;
+        langToggle.setAttribute('aria-checked', 'false');
     }
 
     // Update all translatable elements
@@ -136,7 +138,9 @@ function toggleMobileMenu() {
     if (!navToggle || !navMenu) return;
     navToggle.classList.toggle('active');
     navMenu.classList.toggle('active');
-    document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+    const isOpen = navMenu.classList.contains('active');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
 }
 
 // ===== CLOSE MOBILE MENU ON LINK CLICK =====
@@ -144,6 +148,7 @@ function closeMobileMenu() {
     if (!navToggle || !navMenu) return;
     navToggle.classList.remove('active');
     navMenu.classList.remove('active');
+    navToggle.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
 }
 
