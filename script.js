@@ -8,7 +8,6 @@ const typingText = document.getElementById('typing-text');
 const filterBtns = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');
 const contactForm = document.getElementById('contact-form');
-const skillItems = document.querySelectorAll('.skill-item');
 const statNumbers = document.querySelectorAll('.stat-number');
 const langToggle = document.getElementById('lang-toggle');
 
@@ -215,15 +214,6 @@ function displayStatNumbers() {
     });
 }
 
-// ===== UTILITY: CHECK IF ELEMENT IS IN VIEWPORT =====
-function isElementInViewport(el) {
-    const rect = el.getBoundingClientRect();
-    return (
-        rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.85 &&
-        rect.bottom >= 0
-    );
-}
-
 // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
 function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -252,7 +242,6 @@ async function handleContactForm(e) {
     e.preventDefault();
 
     const submitBtn = contactForm.querySelector('.btn-submit');
-    const feedbackEl = document.getElementById('form-feedback');
     const formData = new FormData(contactForm);
     const data = Object.fromEntries(formData);
 
