@@ -856,11 +856,39 @@ ul {
     font-weight: 500;
 }
 
+/* skill-bar replaced by skill-badge (level pills) */
+.skill-badge {
+    display: inline-block;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    margin-top: auto;
+}
+
+.skill-badge--expert {
+    background: rgba(16, 185, 129, 0.1);
+    color: #065f46;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.skill-badge--advanced {
+    background: rgba(59, 130, 246, 0.1);
+    color: #1e3a8a;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.skill-badge--proficient {
+    background: rgba(100, 116, 139, 0.1);
+    color: var(--text-secondary);
+    border: 1px solid rgba(100, 116, 139, 0.2);
+}
+
+/* keep .skill-bar/.skill-progress rules for any legacy reference */
 .skill-bar {
-    width: 100px;
-    height: 3px;
-    background: var(--gray-200);
-    overflow: hidden;
+    display: none;
 }
 
 .skill-progress {

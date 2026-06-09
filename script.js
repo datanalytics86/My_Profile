@@ -195,17 +195,7 @@ function filterProjects(category) {
     });
 }
 
-// ===== SKILL BARS ANIMATION =====
-function animateSkillBars() {
-    skillItems.forEach(item => {
-        const skillLevel = item.getAttribute('data-skill');
-        const progressBar = item.querySelector('.skill-progress');
-
-        if (progressBar && isElementInViewport(item)) {
-            progressBar.style.width = `${skillLevel}%`;
-        }
-    });
-}
+// skill bars replaced by level badges (skill-badge--expert/advanced/proficient)
 
 // ===== STAT COUNTER - SIMPLE (No animation for executive look) =====
 function displayStatNumbers() {
@@ -361,10 +351,7 @@ function initIntersectionObserver() {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
 
-                // Animate skill bars when skills section is visible
-                if (entry.target.closest('.habilidades')) {
-                    animateSkillBars();
-                }
+                // skill bars removed — badges are static
 
                 // Display stat numbers when about section is visible
                 if (entry.target.closest('.sobre-mi')) {
@@ -467,9 +454,8 @@ document.addEventListener('DOMContentLoaded', init);
 window.addEventListener('load', () => {
     document.body.classList.add('loaded');
 
-    // Initialize skill bars and stats after short delay
+    // Initialize stat counters after short delay
     setTimeout(() => {
-        animateSkillBars();
         displayStatNumbers();
     }, 300);
 });
