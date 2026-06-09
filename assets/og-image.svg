@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#1c1c1e"/>
+  <!-- Subtle grid lines -->
+  <line x1="0" y1="210" x2="1200" y2="210" stroke="#2c2c2e" stroke-width="1"/>
+  <line x1="0" y1="420" x2="1200" y2="420" stroke="#2c2c2e" stroke-width="1"/>
+  <line x1="400" y1="0" x2="400" y2="630" stroke="#2c2c2e" stroke-width="1"/>
+  <line x1="800" y1="0" x2="800" y2="630" stroke="#2c2c2e" stroke-width="1"/>
+  <!-- Accent bar -->
+  <rect x="80" y="160" width="60" height="3" fill="#64748b"/>
+  <!-- Name -->
+  <text x="80" y="260" font-family="system-ui, -apple-system, Inter, sans-serif" font-size="72" font-weight="700" fill="#ffffff" letter-spacing="-2">Nicolas Andrade</text>
+  <!-- Title -->
+  <text x="80" y="320" font-family="system-ui, -apple-system, Inter, sans-serif" font-size="32" font-weight="400" fill="#94a3b8" letter-spacing="1">Project Control &amp; Planning Lead</text>
+  <!-- Divider -->
+  <line x1="80" y1="360" x2="1120" y2="360" stroke="#2c2c2e" stroke-width="1"/>
+  <!-- Badge 1: Years -->
+  <rect x="80" y="390" width="210" height="56" rx="4" fill="#2c2c2e"/>
+  <text x="185" y="426" font-family="system-ui, -apple-system, Inter, sans-serif" font-size="22" font-weight="600" fill="#ffffff" text-anchor="middle">13+ Years</text>
+  <text x="185" y="448" font-family="system-ui, -apple-system, Inter, sans-serif" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">Industry Experience</text>
+  <!-- Badge 2: CAPEX -->
+  <rect x="310" y="390" width="250" height="56" rx="4" fill="#2c2c2e"/>
+  <text x="435" y="426" font-family="system-ui, -apple-system, Inter, sans-serif" font-size="22" font-weight="600" fill="#ffffff" text-anchor="middle">USD 2.3B CAPEX</text>
+  <text x="435" y="448" font-family="system-ui, -apple-system, Inter, sans-serif" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">Project Portfolios</text>
+  <!-- Badge 3: Stack -->
+  <rect x="580" y="390" width="280" height="56" rx="4" fill="#2c2c2e"/>
+  <text x="720" y="426" font-family="system-ui, -apple-system, Inter, sans-serif" font-size="22" font-weight="600" fill="#ffffff" text-anchor="middle">Power BI | SAP | P6</text>
+  <text x="720" y="448" font-family="system-ui, -apple-system, Inter, sans-serif" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">Core Tech Stack</text>
+  <!-- URL -->
+  <text x="1120" y="590" font-family="system-ui, -apple-system, Inter, sans-serif" font-size="18" font-weight="400" fill="#64748b" text-anchor="end">datanalytics86.github.io/My_Profile</text>
+</svg>
