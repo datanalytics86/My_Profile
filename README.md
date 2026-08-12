@@ -1,26 +1,51 @@
-# Perfil profesional – Nicolás Andrade
+# Nicolás Andrade — Perfil profesional
 
-Landing page estática para destacar el perfil ejecutivo de Nicolás Andrade Socías, desplegable en Vercel.
+Landing bilingüe (ES/EN) de control de proyectos. Stack: React 19, TanStack Start, Tailwind v4. Se despliega en Vercel.
 
-## Vista previa local
+**Sitio:** el deploy de Vercel conectado a esta rama `main`.
+
+## Contenido
+
+Todo el texto, métricas, experiencia, skills y contacto vive en un solo archivo:
+
+- [`src/lib/profile.ts`](src/lib/profile.ts)
+
+Edita ahí y vuelve a desplegar. El retrato y la imagen de compartir están en `public/hero.jpg` y `public/og.jpg`.
+
+## Páginas
+
+| Ruta | Qué es |
+| --- | --- |
+| `/` | Landing |
+| `/cv` | CV para imprimir o guardar en PDF |
+
+## Desarrollo
 
 ```bash
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-Abre `http://localhost:8000` en el navegador.
+```bash
+npm run typecheck
+npm run build
+```
 
-## Edición rápida sin código (CMS local)
+Requiere Node 22.
 
-1. Abre `admin.html` en el navegador (misma carpeta del proyecto o desplegado en Vercel).
-2. Inicia sesión con:
-   - **Usuario:** `nicolas`
-   - **Contraseña:** `andrade2025`
-3. Ajusta textos (hero, resumen, métricas, CTA) o pega los JSON de habilidades, logros y proyectos.
-4. Ejecuta el **healthcheck QA/QC** para validar formatos y saber si usas datos locales o del repositorio.
-5. Guarda los cambios o exporta un respaldo (`admin-backup.json`). Se almacenan en `localStorage` del navegador; si borras la caché, vuelves al contenido del repositorio.
-6. Recarga `index.html` para ver los cambios aplicados.
+## Editar
 
-## Despliegue en Vercel
+- **Textos e idioma:** `src/lib/profile.ts`
+- **Layout y secciones:** `src/components/site/landing.tsx`
+- **Tipografía y color:** `src/styles.css`
+- **SEO / fonts:** `src/routes/__root.tsx`
 
-El proyecto incluye `vercel.json` para servir el sitio como estático, con `index.html` como catch-all.
+El interruptor ES/EN guarda la preferencia en el navegador.
+
+## Deploy
+
+Vercel toma `main` y corre `npm run build` (Vite + Nitro, preset Vercel). No uses GitHub Pages: este repo ya no es un sitio estático.
+
+## Licencia
+
+Uso personal del perfil de Nicolás Andrade Socías.
